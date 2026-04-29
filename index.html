@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>Cálculo Interactivo</title>
+
+<style>
+:root {
+  --bg: #121212;
+  --text: #ffffff;
+  --nav: #1e1e1e;
+  --accent: cyan;
+}
+
+.light {
+  --bg: #ffffff;
+  --text: #000000;
+  --nav: #dddddd;
+}
+
+body {
+  margin: 0;
+  font-family: Arial;
+  background: var(--bg);
+  color: var(--text);
+}
+
+nav {
+  background: var(--nav);
+  padding: 10px;
+  display: flex;
+  gap: 15px;
+}
+
+nav a {
+  color: var(--accent);
+  text-decoration: none;
+  cursor: pointer;
+}
+
+button {
+  margin-left: auto;
+}
+
+.section {
+  display: none;
+  padding: 20px;
+}
+
+.active {
+  display: block;
+}
+
+input {
+  padding: 5px;
+  margin: 10px 0;
+}
+</style>
+</head>
+
+<body>
+
+<nav>
+  <a onclick="show('teoria')">Teoría</a>
+  <a onclick="show('derivadas')">Derivadas</a>
+  <a onclick="show('integrales')">Integrales</a>
+  <button onclick="toggleTheme()">Modo claro/oscuro</button>
+</nav>
+
+<!-- TEORÍA -->
+<div id="teoria" class="section active">
+  <h1>📘 Fundamentos del Cálculo</h1>
+
+  <h2>¿Qué es el cálculo?</h2>
+  <p>
+    El cálculo es una rama de las matemáticas que estudia el cambio y la acumulación.
+    Se divide principalmente en dos áreas: derivadas e integrales.
+  </p>
+
+  <h2>📈 Derivadas</h2>
+  <p>
+    La derivada representa la tasa de cambio instantánea de una función.
+    Es fundamental para analizar velocidades, crecimiento y pendientes.
+  </p>
+
+  <h3>Ejemplo:</h3>
+  <p>f(x) = x² → f'(x) = 2x</p>
+
+  <h3>Aplicaciones:</h3>
+  <ul>
+    <li>Velocidad y aceleración</li>
+    <li>Optimización (máximos y mínimos)</li>
+    <li>Crecimiento poblacional</li>
+  </ul>
+
+  <h2>📊 Integrales</h2>
+  <p>
+    La integral representa acumulación de cantidades.
+    Se usa para calcular áreas bajo curvas y sumas continuas.
+  </p>
+
+  <h3>Ejemplo:</h3>
+  <p>∫ x dx = x² / 2 + C</p>
+
+  <h3>Aplicaciones:</h3>
+  <ul>
+    <li>Áreas y volúmenes</li>
+    <li>Trabajo en física</li>
+    <li>Probabilidad</li>
+  </ul>
+</div>
+
+<!-- DERIVADAS -->
+<div id="derivadas" class="section">
+  <h1>📈 Derivadas</h1>
+
+  <h2>Teoría</h2>
+  <p>
+    La derivada mide cómo cambia una función cuando cambia su variable.
+    Se define como un límite:
+  </p>
+
+  <p>
+    f'(x) = lim(h→0) (f(x+h) - f(x)) / h
+  </p>
+
+  <h2>Reglas básicas</h2>
+  <ul>
+    <li>Constante → 0</li>
+    <li>xⁿ → n·xⁿ⁻¹</li>
+    <li>Suma → derivada de cada término</li>
+  </ul>
+
+  <h2>Calculadora</h2>
+  <input id="expD" placeholder="Ej: x*x">
+  <button onclick="derivar()">Calcular derivada (aprox)</button>
+  <p id="resD"></p>
+</div>
+
+<!-- INTEGRALES -->
+<div id="integrales" class="section">
+  <h1>📊 Integrales</h1>
+
+  <h2>Teoría</h2>
+  <p>
+    La integral es la operación inversa de la derivada.
+    Permite calcular acumulaciones y áreas.
+  </p>
+
+  <h2>Tipos</h2>
+  <ul>
+    <li>Indefinida: incluye constante C</li>
+    <li>Definida: da un valor numérico</li>
+  </ul>
+
+  <h2>Ejemplo</h2>
+  <p>∫ x² dx = x³ / 3 + C</p>
+
+  <h2>Calculadora (aproximación)</h2>
+  <input id="expI" placeholder="Ej: x*x">
+  <button onclick="integrar()">Calcular área 0→2</button>
+  <p id="resI"></p>
+</div>
+
+<script>
+function show(id){
+  document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+}
+
+function toggleTheme(){
+  document.body.classList.toggle('light');
+}
+
+// DERIVADA NUMÉRICA
+function derivar(){
+  let x = 2;
+  let f = new Function("x","return " + document.getElementById("expD").value);
+  let h = 0.0001;
+  let res = (f(x+h) - f(x)) / h;
+  document.getElementById("resD").innerText = "Resultado aprox en x=2: " + res;
+}
+
+// INTEGRAL NUMÉRICA (regla del trapecio)
+function integrar(){
+  let f = new Function("x","return " + document.getElementById("expI").value);
+  let a = 0, b = 2, n = 1000;
+  let h = (b - a) / n;
+  let sum = 0;
+
+  for(let i = 0; i < n; i++){
+    let x1 = a + i*h;
+    let x2 = x1 + h;
+    sum += (f(x1) + f(x2)) / 2 * h;
+  }
+
+  document.getElementById("resI").innerText = "Área aproximada: " + sum;
+}
+</script>
+
+</body>
+</html>
